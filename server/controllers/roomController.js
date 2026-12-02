@@ -6,7 +6,8 @@ import Room from "../models/Room.js";
 export const createRoom = async (req, res) => {
   try {
     const { roomType, pricePerNight, amenities } = req.body;
-    const hotel = await Hotel.findOne({ owner: req.auth.userId });
+    const { userId } = req.auth();
+    const hotel = await Hotel.findOne({ owner: userId });
 
     if (!hotel) return res.json({ success: false, message: "No Hotel found" });
 
@@ -27,6 +28,7 @@ export const createRoom = async (req, res) => {
     });
     res.json({ success: true, message: "Room created successfully" });
   } catch (error) {
+    console.log("Create Room Error", error);
     res.json({ success: false, message: error.message });
   }
 };
@@ -52,7 +54,8 @@ export const getRooms = async (req, res) => {
 // API to get all rooms for a specific hotel
 export const getOwnerRooms = async (req, res) => {
   try {
-    const hotelData = await Hotel({ owner: req.auth.userId });
+    const { userId } = req.auth();
+    const hotelData = await Hotel.findOne({ owner: userId });
     const rooms = await Room.find({ hotel: hotelData._id.toString() }).populate(
       "hotel",
     );

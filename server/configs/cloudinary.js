@@ -6,6 +6,12 @@ const connectCloudinary = async () => {
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
   });
+
+  console.log("Cloudinary config:", {
+    cloud_name: cloudinary.config().cloud_name,
+    api_key: cloudinary.config().api_key,
+    has_secret: !!cloudinary.config().api_secret,
+  });
 };
 
 export default connectCloudinary;
