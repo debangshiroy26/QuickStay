@@ -19,6 +19,7 @@
     "express": "^5.3.0",
     "mongoose": "^9.13.1",
     "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
     "svix": "^2.11.2"
   },
   "devDependencies": {
