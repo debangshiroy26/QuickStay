@@ -82,12 +82,13 @@ export const createBooking = async (req, res) => {
 // GET /api/bookings/user
 export const getUserBookings = async (req, res) => {
   try {
-    const user = req.user._id;
-    const bookings = (await Booking.find({ user }).populate("room hotel")).sort(
-      { createdAt: -1 },
-    );
+    const { userId } = req.auth();
+    const bookings = await Booking.find({ user: userId })
+      .populate("room hotel")
+      .sort({ createdAt: -1 });
     res.json({ success: true, bookings });
   } catch (error) {
+    console.log("Get User Booking Error", error);
     res.json({ success: false, message: "Failed to fetch bookings" });
   }
 };

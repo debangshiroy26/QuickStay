@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import Title from "../../components/Title";
 import { assets } from "../../assets/assets";
-import { UseAppContext } from "../../context/AppContext";
+import { useAppContext } from "../../context/AppContext";
 import toast from "react-hot-toast";
 
 const AddRoom = () => {
-  const { axios, getToken } = UseAppContext();
+  const { axios, getToken } = useAppContext();
 
   const [images, setImages] = useState({
     1: null,

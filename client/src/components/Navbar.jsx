@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { assets } from "../assets/assets";
 import { useClerk, UserButton } from "@clerk/react";
-import { UseAppContext } from "../context/AppContext";
+import { useAppContext } from "../context/AppContext";
 
 const BookIcon = () => (
   <svg
@@ -37,7 +37,7 @@ const Navbar = () => {
   const { openSignIn } = useClerk();
   const location = useLocation();
 
-  const { user, navigate, isOwner, setShowHotelReg } = UseAppContext();
+  const { user, navigate, isOwner, setShowHotelReg } = useAppContext();
 
   useEffect(() => {
     if (location.pathname !== "/") {

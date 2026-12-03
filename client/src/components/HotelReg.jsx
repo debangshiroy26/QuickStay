@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { assets, cities } from "../assets/assets";
-import { UseAppContext } from "../context/AppContext";
+import { useAppContext } from "../context/AppContext";
 import toast from "react-hot-toast";
 
 const HotelReg = () => {
-  const { setShowHotelReg, axios, getToken, setIsOwner } = UseAppContext();
+  const { setShowHotelReg, axios, getToken, setIsOwner } = useAppContext();
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
   const [contact, setContact] = useState("");
