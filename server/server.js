@@ -10,7 +10,7 @@ import connectCloudinary from "./configs/cloudinary.js";
 import roomRouter from "./routes/roomRoutes.js";
 import bookingRouter from "./routes/bookingRoutes.js";
 
-connectDB();
+await connectDB();
 connectCloudinary();
 
 const app = express();
