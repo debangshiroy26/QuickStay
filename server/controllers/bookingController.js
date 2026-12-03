@@ -53,7 +53,7 @@ export const createBooking = async (req, res) => {
     }
     // Get totalPrice from Room
     const roomData = await Room.findById(room).populate("hotel");
-    let totalPrice = roomData.pricePerNight;
+    const totalPrice = Number(roomData.pricePerNight) * nights;
 
     // Calculate totalPrice based on nights
     const checkIn = new Date(checkInDate);
@@ -129,7 +129,7 @@ export const getHotelBookings = async (req, res) => {
     const totalBookings = bookings.length;
     //Total Revenue
     const totalRevenue = bookings.reduce(
-      (acc, booking) => acc + booking.totalPrice,
+      (acc, booking) => acc + Number(booking.totalPrice || 0),
       0,
     );
     res.json({
